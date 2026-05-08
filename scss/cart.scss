@@ -1,0 +1,295 @@
+@use "variables" as *;
+@use "reset";
+@use "layout";
+
+/* ========== 장바구니 컨테이너 ========== */
+.cart {
+  padding: 40px 0 80px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 600px;
+}
+
+.cart-title {
+  font-size: 26px;
+  font-weight: bold;
+  padding-bottom: 16px;
+  border-bottom: 2px solid $color-black;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+/* ========== 전체선택 / 선택삭제 ========== */
+.cart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px;
+  border-bottom: 1px solid $color-gray-ddd;
+  width: 100%;
+
+  &__all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      accent-color: $md-active-bg;
+    }
+  }
+
+  &__delete-selected {
+    background: none;
+    border: 1px solid $color-gray-ddd;
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: $color-gray-666;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $color-gray-333;
+      color: $color-black;
+    }
+  }
+}
+
+/* ========== 컬럼 헤더 ========== */
+/* cart-items 래퍼 — 명시적 width 없으면 flex-start 컨테이너에서 콘텐츠 너비로 줄어듦 */
+#cart-items {
+  width: 100%;
+}
+
+.cart-col-head {
+  display: grid;
+  grid-template-columns: 1fr 5fr 2fr 3fr 2fr 1fr;
+  align-items: center;
+  padding: 12px 10px;
+  background: #f9f9f9;
+  border-bottom: 1px solid $color-gray-ddd;
+  width: 100%;
+  font-size: 13px;
+  color: $color-gray-666;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ========== 장바구니 아이템 ========== */
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr 5fr 2fr 3fr 2fr 1fr;
+  align-items: center;
+  padding: 20px 10px;
+  border-bottom: 1px solid $color-gray-ddd;
+  width: 100%;
+
+  &__check {
+    display: flex;
+    justify-content: center;
+
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      accent-color: $md-active-bg;
+    }
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    img {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: $radius-8;
+      border: 1px solid $color-gray-ddd;
+      flex-shrink: 0;
+    }
+  }
+
+  &__name {
+    font-size: 15px;
+    font-weight: bold;
+    color: $color-black;
+    line-height: 1.5;
+  }
+
+  &__price {
+    text-align: center;
+    font-size: 15px;
+    color: $color-gray-333;
+  }
+
+  &__qty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid $color-gray-ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 120px;
+    margin: 0 auto;
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: $color-white;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      color: $color-gray-333;
+      flex-shrink: 0;
+
+      &:hover {
+        background: $color-gray-ddd;
+      }
+    }
+
+    .qty-input {
+      width: 52px;
+      height: 34px;
+      border: none;
+      border-left: 1px solid $color-gray-ddd;
+      border-right: 1px solid $color-gray-ddd;
+      text-align: center;
+      font-size: 15px;
+      outline: none;
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+      }
+    }
+  }
+
+  &__total {
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: $md-active-bg;
+  }
+
+  &__delete {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 0 auto;
+    background: none;
+    border: 1px solid $color-gray-ddd;
+    border-radius: 50%;
+    font-size: 13px;
+    color: $color-gray-666;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+
+    &:hover {
+      background: #e53935;
+      border-color: #e53935;
+      color: $color-white;
+    }
+  }
+}
+
+/* ========== 빈 장바구니 ========== */
+.cart-empty {
+  display: none;
+  width: 100%;
+  text-align: center;
+  padding: 80px 0;
+
+  p {
+    font-size: 16px;
+    color: $color-gray-666;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+}
+
+.btn-go-shopping {
+  display: inline-block;
+  padding: 13px 32px;
+  background: $md-active-bg;
+  color: $color-white;
+  border-radius: $radius-8;
+  font-size: 15px;
+  font-weight: bold;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+/* ========== 주문 요약 ========== */
+.cart-summary {
+  width: 380px;
+  margin: 40px 0 0 auto;
+  border: 1px solid $color-gray-ddd;
+  border-radius: $radius-8;
+  padding: 24px 28px;
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 15px;
+    color: $color-gray-333;
+
+    span + span {
+      font-weight: bold;
+    }
+
+    &--total {
+      span {
+        font-size: 16px;
+        font-weight: bold;
+        color: $color-black;
+      }
+
+      strong {
+        font-size: 26px;
+        font-weight: bold;
+        color: $md-active-bg;
+      }
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    background: $color-gray-ddd;
+    margin: 6px 0;
+  }
+}
+
+/* ========== 주문하기 버튼 ========== */
+.btn-order {
+  display: block;
+  width: 380px;
+  height: 58px;
+  margin: 14px 0 0 auto;
+  background: $md-active-bg;
+  color: $color-white;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: $radius-8;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
